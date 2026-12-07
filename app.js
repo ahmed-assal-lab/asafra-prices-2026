@@ -510,7 +510,7 @@
     });
   }
 
-  document.documentElement.dataset.build = 'b3';
+  document.documentElement.dataset.build = 'b4';
 
   /* ---------------- boot ---------------- */
   function boot() {
