@@ -315,8 +315,7 @@
     meta.push('التاريخ: ' + state.date);
     return head + '\n' + meta.join(' | ') + '\n\n' + rows.join('\n') +
       '\n\nإجمالي سعر المريض: ' + money(totalPt) + ' ج.م' +
-      '\nإجمالي سعر المعمل: ' + money(totalLb) + ' ج.م' +
-      '\n(الأسعار من قائمة 2026 — معامل مبرة العصافرة)';
+      '\nإجمالي سعر المعمل: ' + money(totalLb) + ' ج.م';
   }
 
   function buildPrintArea() {
@@ -344,8 +343,7 @@
       '</div>' +
       '<table class="print-table"><thead><tr><th>#</th><th>التحليل</th><th>الكمية</th>' +
         '<th>سعر المريض</th><th>سعر المعمل</th></tr></thead><tbody>' + rows.join('') + '</tbody>' +
-        '<tfoot><tr><td colspan="3">الإجمالي</td><td>' + money(totalPt) + ' ج.م</td><td>' + money(totalLb) + ' ج.م</td></tr></tfoot></table>' +
-      '<p class="print-foot">الأسعار من قائمة أسعار 2026 (سعر المريض) وكتيب المعامل V13.0 (سعر المعمل) — معامل مبرة العصافرة.</p>';
+        '<tfoot><tr><td colspan="3">الإجمالي</td><td>' + money(totalPt) + ' ج.م</td><td>' + money(totalLb) + ' ج.م</td></tr></tfoot></table>';
   }
 
   function printInvoice() {
