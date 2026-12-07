@@ -127,7 +127,7 @@
 
   /* ---------------- catalog rendering ---------------- */
   var index = DATA.map(function (it) {
-    return { it: it, hay: norm([it.name, it.cat, it.sub, it.dep, it.spec, it.no].join(' ')) };
+    return { it: it, hay: norm(it.name) };
   });
 
   var filtered = [];
