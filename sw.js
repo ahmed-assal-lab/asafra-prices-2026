@@ -1,5 +1,7 @@
-/* Offline cache for the lab price list app. */
-var CACHE = 'asafra-prices-v3';
+/* Offline cache for the lab price list app.
+   Strategy: network-first for every file, with the cache as the offline fallback,
+   so a deploy lands on the next load instead of waiting for a cache-name bump. */
+var CACHE = 'asafra-prices-v4';
 var ASSETS = [
   './',
   'index.html',
@@ -15,7 +17,12 @@ var ASSETS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS);
+      /* cache:'reload' so the HTTP cache cannot hand us a stale copy during install */
+      return Promise.all(ASSETS.map(function (u) {
+        return fetch(new Request(u, { cache: 'reload' })).then(function (res) {
+          if (res && res.ok) return cache.put(u, res);
+        }).catch(function () { /* one missing asset must not fail the install */ });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -49,16 +56,15 @@ self.addEventListener('fetch', function (event) {
   }
 
   event.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200 && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return cached || Response.error();
+    fetch(req).then(function (res) {
+      if (res && res.status === 200 && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (cached) {
+        return cached || caches.match('index.html');
       });
     })
   );
