@@ -54,6 +54,8 @@
     barCount: document.getElementById('barCount'),
     barTotal: document.getElementById('barTotal'),
     toast: document.getElementById('toast'),
+    updateBar: document.getElementById('updateBar'),
+    updateBtn: document.getElementById('updateBtn'),
     printArea: document.getElementById('printArea'),
     installBtn: document.getElementById('installBtn')
   };
@@ -394,6 +396,8 @@
   }
 
   /* ---------------- events ---------------- */
+  if (el.updateBtn) el.updateBtn.addEventListener('click', function () { applyUpdate(); });
+
   el.search.addEventListener('input', function () {
     state.q = el.search.value;
     el.clearSearch.classList.toggle('hidden', !state.q);
@@ -480,11 +484,33 @@
   });
 
   /* ---------------- service worker ---------------- */
+  var updating = false;
+  function applyUpdate() {
+    if (updating) return;
+    updating = true;
+    location.reload();
+  }
+  function showUpdateBar() {
+    if (el.updateBar) el.updateBar.classList.remove('hidden');
+  }
+
   if ('serviceWorker' in navigator) {
+    /* A new worker only ever takes control after the page already loaded, so the
+       running page still holds the old scripts. Reload once automatically, but
+       never while an invoice is being built: then offer the bar instead. */
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) { hadController = true; return; }
+      if (updating) return;
+      if (state.lines.length) { showUpdateBar(); return; }
+      applyUpdate();
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache unavailable */ });
     });
   }
+
+  document.documentElement.dataset.build = 'b2';
 
   /* ---------------- boot ---------------- */
   function boot() {
