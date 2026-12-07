@@ -245,6 +245,17 @@ body {
   font-size: .82rem; z-index: 60; box-shadow: var(--shadow);
 }
 
+.update-bar {
+  position: fixed; bottom: 84px; inset-inline: 0; margin: 0 auto; width: max-content; max-width: 92%;
+  display: flex; align-items: center; gap: 10px; background: #16202e; color: #fff;
+  padding: 8px 10px 8px 14px; border-radius: 22px; font-size: .82rem; z-index: 70; box-shadow: var(--shadow);
+}
+.update-bar button {
+  background: #2f6fed; color: #fff; border: 0; border-radius: 14px; padding: 6px 12px;
+  font-family: inherit; font-size: .8rem; cursor: pointer;
+}
+.update-bar.hidden { display: none; }
+
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: start; padding: 16px; }
@@ -274,7 +285,7 @@ body {
 @media print {
   @page { size: A4; margin: 12mm; }
   body { background: #fff; padding: 0; }
-  .topbar, .catalog, .bottom-bar, .actions, .backdrop, .toast, .mobile-only,
+  .topbar, .catalog, .bottom-bar, .actions, .backdrop, .toast, .update-bar, .mobile-only,
   #closeInvoice, .invoice-head, .seg, .meta, .lines, .totals, .note { display: none !important; }
   .layout { display: block; padding: 0; }
   .invoice { position: static; border: 0; box-shadow: none; padding: 0; transform: none; max-height: none; overflow: visible; }
