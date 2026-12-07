@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسعار التحاليل - معامل مبرة العصافرة 2026</title>
+<meta name="description" content="قائمة أسعار التحاليل 2026 مع سعر المريض وسعر المعمل، وبناء فاتورة وطباعتها.">
+<meta name="theme-color" content="#1b3a6b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">م</div>
+    <div class="brand-text">
+      <h1>معامل مبرة العصافرة</h1>
+      <p>قائمة أسعار التحاليل 2026 · فاتورة</p>
+    </div>
+  </div>
+  <button id="installBtn" class="ghost-btn hidden" type="button">تثبيت التطبيق</button>
+</header>
+
+<main class="layout">
+
+  <section class="catalog" aria-label="قائمة التحاليل">
+    <div class="search-wrap">
+      <input id="search" type="search" inputmode="search" autocomplete="off"
+             placeholder="ابحث باسم التحليل أو القسم… مثال: CBC أو PCR" aria-label="بحث">
+      <button id="clearSearch" class="clear-btn hidden" type="button" aria-label="مسح البحث">×</button>
+    </div>
+
+    <div class="filters">
+      <select id="catFilter" aria-label="القسم">
+        <option value="">كل الأقسام</option>
+      </select>
+      <select id="priceFilter" aria-label="نوع السعر">
+        <option value="all">كل التحاليل</option>
+        <option value="both">بسعرين فقط</option>
+        <option value="pt">لها سعر مريض</option>
+        <option value="lb">لها سعر معمل</option>
+      </select>
+    </div>
+
+    <div class="count-line">
+      <span id="resultCount">…</span>
+      <span class="legend"><i class="dot pt"></i> مريض <i class="dot lb"></i> معمل</span>
+    </div>
+
+    <ul id="results" class="results"></ul>
+    <div class="more-wrap"><button id="moreBtn" class="ghost-btn hidden" type="button">عرض المزيد</button></div>
+    <p id="emptyState" class="empty hidden">لا يوجد تحليل بهذا الاسم. جرّب كلمة أقصر أو بالإنجليزية.</p>
+  </section>
+
+  <aside id="invoicePanel" class="invoice" aria-label="الفاتورة">
+    <div class="invoice-head">
+      <h2>الفاتورة</h2>
+      <button id="closeInvoice" class="ghost-btn mobile-only" type="button">إغلاق</button>
+    </div>
+
+    <div id="printArea" class="print-area"></div>
+
+    <div class="seg" role="group" aria-label="السعر المستخدم في الفاتورة">
+      <button id="modePt" class="seg-btn active" type="button">سعر المريض</button>
+      <button id="modeLb" class="seg-btn" type="button">سعر المعمل</button>
+    </div>
+
+    <div class="meta">
+      <label>اسم المريض / الجهة
+        <input id="patientName" type="text" placeholder="اختياري" autocomplete="off">
+      </label>
+      <div class="meta-row">
+        <label>رقم الفاتورة
+          <input id="invoiceNo" type="text" inputmode="numeric">
+        </label>
+        <label>التاريخ
+          <input id="invoiceDate" type="date">
+        </label>
+      </div>
+    </div>
+
+    <ul id="lines" class="lines"></ul>
+    <p id="linesEmpty" class="empty small">لم تُضف أي تحليل بعد. اضغط + بجانب التحليل لإضافته.</p>
+
+    <div class="totals">
+      <div class="total-row" id="totalPtRow">
+        <span>إجمالي سعر المريض</span>
+        <strong id="totalPt">0</strong>
+      </div>
+      <div class="total-row" id="totalLbRow">
+        <span>إجمالي سعر المعمل</span>
+        <strong id="totalLb">0</strong>
+      </div>
+      <p id="missingNote" class="note hidden"></p>
+    </div>
+
+    <div class="actions">
+      <button id="printBtn" class="primary" type="button">طباعة / PDF</button>
+      <button id="shareBtn" class="secondary" type="button">مشاركة</button>
+      <button id="copyBtn" class="secondary" type="button">نسخ</button>
+      <button id="clearBtn" class="danger" type="button">مسح الفاتورة</button>
+    </div>
+  </aside>
+
+  <div id="backdrop" class="backdrop hidden"></div>
+</main>
+
+<div id="bottomBar" class="bottom-bar mobile-only">
+  <button id="openInvoice" type="button">
+    <span>الفاتورة (<span id="barCount">0</span>)</span>
+    <strong id="barTotal">0 ج.م</strong>
+  </button>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
