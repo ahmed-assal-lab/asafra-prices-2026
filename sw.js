@@ -1,5 +1,5 @@
 /* Offline cache for the lab price list app. */
-var CACHE = 'asafra-prices-v1';
+var CACHE = 'asafra-prices-v2';
 var ASSETS = [
   './',
   'index.html',
