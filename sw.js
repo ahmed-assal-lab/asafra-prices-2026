@@ -1,7 +1,7 @@
 /* Offline cache for the lab price list app.
    Strategy: network-first for every file, with the cache as the offline fallback,
    so a deploy lands on the next load instead of waiting for a cache-name bump. */
-var CACHE = 'asafra-prices-v4';
+var CACHE = 'asafra-prices-v5';
 var ASSETS = [
   './',
   'index.html',
